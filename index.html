@@ -1,0 +1,927 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fine Sweets — Authentic Pakistani & Mughlai Cuisine in KSA</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Plus Jakarta Sans & Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cinzel"', 'serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Noto Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            footerBlue: '#1e2d47',
+            footerPlum: '#2b213a',
+            saffron: '#f59e0b',
+            spice: '#d97706',
+            cream: '#fffbf5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d97706;
+      border-radius: 9999px;
+    }
+
+    /* Fancy bright Explore More button animation */
+    .btn-explore-fancy {
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ec4899 100%);
+      background-size: 200% auto;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 28px -6px rgba(249, 115, 22, 0.55);
+    }
+    .btn-explore-fancy:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px -6px rgba(236, 72, 153, 0.55);
+    }
+
+    /* Dish card image zoom */
+    .dish-card img {
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .dish-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Hide scrollbar for horizontal category strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth reveal for newly expanded menu items */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center shadow-md group-hover:rotate-3 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9H21M3 12H2.34m15.36-6.36l-.71.71M6.34 17.66l-.71.71m12.02 0l-.71-.71M6.34 6.34l-.71-.71M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-wide bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 bg-clip-text text-transparent">
+              Fine Sweets
+            </span>
+            <p class="text-[11px] font-medium tracking-widest uppercase text-stone-500 -mt-1">
+              Pakistani Restaurant • KSA
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-semibold text-stone-700 hover:text-amber-600 transition-colors">Home</a>
+          <a href="#about" class="text-sm font-semibold text-stone-700 hover:text-amber-600 transition-colors">About Us</a>
+          <a href="#menu" class="text-sm font-semibold text-stone-700 hover:text-amber-600 transition-colors">Our Menu</a>
+          <a href="#location" class="text-sm font-semibold text-stone-700 hover:text-amber-600 transition-colors">Location</a>
+          <a href="#contact" class="text-sm font-semibold text-stone-700 hover:text-amber-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action CTA (Desktop) -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#1e2d47] to-[#3b2a52] hover:opacity-95 shadow-md transition">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            Directions
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-stone-700 hover:bg-amber-50 transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-amber-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-700">Home</a>
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-700">About Us</a>
+      <a href="#menu" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-700">Our Menu</a>
+      <a href="#location" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-700">Location</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50 hover:text-amber-700">Contact</a>
+      <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+         class="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#1e2d47] to-[#3b2a52]">
+        Open in Google Maps
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO / HOME SECTION ==================== -->
+  <section id="home" class="relative min-h-[82vh] flex items-center overflow-hidden bg-[#1b2436]">
+    <!-- Background Real Food Photography -->
+    <img
+      src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1800&q=85"
+      alt="Authentic Pakistani & Mughlai feast at Fine Sweets"
+      class="absolute inset-0 w-full h-full object-cover opacity-45"
+      onerror="this.src='https://placehold.co/1600x900/1e2d47/fbbf24?text=Fine+Sweets+Pakistani+Cuisine'"
+    />
+    <!-- Rich gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#172236]/95 via-[#251f38]/80 to-transparent"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-amber-400/20 text-amber-300 border border-amber-300/30 mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Welcome to Fine Sweets • KSA
+        </span>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+          Authentic Pakistani &amp;
+          <span class="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+            Mughlai Cuisine
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-stone-200 leading-relaxed max-w-xl">
+          Experience the royal taste of Pakistan in Saudi Arabia. From sizzling Mughlai Karahis and aromatic Biryanis to crispy Starters, Chinese favorites, Continental plates, and traditional Desserts crafted fresh every day.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-4">
+          <a href="#menu"
+             class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold text-stone-950 bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:brightness-110 shadow-xl shadow-amber-500/25 transition">
+            Explore Our Menu
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 transition">
+            <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            Get Directions
+          </a>
+        </div>
+
+        <!-- Mini highlights -->
+        <div class="mt-12 grid grid-cols-3 gap-4 max-w-md pt-6 border-t border-white/15">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-300">85+</p>
+            <p class="text-xs text-stone-300">Signature Dishes</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-300">12</p>
+            <p class="text-xs text-stone-300">Menu Categories</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-300">100%</p>
+            <p class="text-xs text-stone-300">Halal &amp; Fresh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT US SECTION ==================== -->
+  <section id="about" class="py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Image Collage -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <img
+              src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+              alt="Mughlai curry dish"
+              class="w-full h-56 sm:h-64 object-cover rounded-3xl shadow-md"
+              onerror="this.src='https://placehold.co/600x500/f59e0b/ffffff?text=Mughlai+Dishes'"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+              alt="Freshly made naan and starters"
+              class="w-full h-40 sm:h-48 object-cover rounded-3xl shadow-md"
+              onerror="this.src='https://placehold.co/600x400/d97706/ffffff?text=Fresh+Starters'"
+            />
+          </div>
+          <div class="space-y-4 pt-8">
+            <img
+              src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+              alt="Aromatic Chicken Biryani"
+              class="w-full h-40 sm:h-48 object-cover rounded-3xl shadow-md"
+              onerror="this.src='https://placehold.co/600x400/b45309/ffffff?text=Royal+Biryani'"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=800&q=80"
+              alt="Traditional Pakistani sweets and desserts"
+              class="w-full h-56 sm:h-64 object-cover rounded-3xl shadow-md"
+              onerror="this.src='https://placehold.co/600x500/9f1239/ffffff?text=Fine+Desserts'"
+            />
+          </div>
+        </div>
+
+        <!-- Text Content -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Our Heritage</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-stone-900">
+            About Fine Sweets
+          </h2>
+          <p class="mt-5 text-stone-600 leading-relaxed text-base sm:text-lg">
+            At <strong class="text-stone-900">Fine Sweets</strong>, every meal is a celebration of rich Pakistani culinary tradition blended with warm hospitality right here in the Kingdom of Saudi Arabia.
+          </p>
+          <p class="mt-4 text-stone-600 leading-relaxed">
+            Our chefs hand-grind aromatic spices daily to bring you authentic <span class="font-semibold text-stone-800">Mughlai Dishes</span>, fragrant <span class="font-semibold text-stone-800">Biryanis</span>, sizzling <span class="font-semibold text-stone-800">Sea Food</span>, savory <span class="font-semibold text-stone-800">Chinese</span> &amp; <span class="font-semibold text-stone-800">Continental</span> plates, tandoor-baked <span class="font-semibold text-stone-800">Naan</span>, and our beloved traditional <span class="font-semibold text-stone-800">Desserts</span> like Gulab Jaman, Ras Malai, and Fine Faludah.
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+              <p class="font-bold text-stone-900">Authentic Spices</p>
+              <p class="text-sm text-stone-600 mt-1">Traditional recipes passed down with rich, balanced flavors.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
+              <p class="font-bold text-stone-900">Family Dining in KSA</p>
+              <p class="text-sm text-stone-600 mt-1">Welcoming atmosphere perfect for families and gatherings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR MENU SECTION ==================== -->
+  <section id="menu" class="py-20 lg:py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Culinary Collection</span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-bold text-stone-900">Our Menu</h2>
+        <p class="mt-3 text-stone-600 text-base sm:text-lg">
+          Handcrafted Pakistani, Mughlai, Chinese, Continental &amp; Sweet delicacies prepared fresh to order.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs (Hidden until "Explore More" is clicked) -->
+      <div id="categoryTabsWrapper" class="hidden mt-10">
+        <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 justify-start lg:justify-center">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Dishes 2-Column Grid (Initially shows 8 dishes in 2 columns) -->
+      <div id="menuGrid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Fancy Bright "Explore More" Button directly below last dish -->
+      <div id="exploreMoreContainer" class="mt-14 text-center">
+        <button id="exploreMoreBtn"
+                class="btn-explore-fancy inline-flex items-center gap-3 px-10 py-4 rounded-full font-display text-lg sm:text-xl font-extrabold tracking-wider text-white uppercase cursor-pointer">
+          <span>Explore More</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <p class="mt-3 text-sm text-stone-500 font-medium">
+          Discover all <span id="remainingCount" class="font-bold text-amber-700"></span> more dishes across 12 categories
+        </p>
+      </div>
+
+      <!-- Show Less Button (visible only after expanding) -->
+      <div id="showLessContainer" class="hidden mt-12 text-center">
+        <button id="showLessBtn"
+                class="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold text-[#1e2d47] bg-white border-2 border-[#1e2d47]/20 hover:border-amber-500 hover:text-amber-700 transition cursor-pointer shadow-sm">
+          <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+          Show Featured 8 Dishes
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION SECTION ==================== -->
+  <section id="location" class="py-20 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Visit Us</span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-stone-900">Our Location</h2>
+        <p class="mt-3 text-stone-600">Find us in Saudi Arabia and enjoy a warm, authentic Pakistani dining experience.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Info Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-[#1e2d47] to-[#2e2340] text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/20 flex items-center justify-center mb-6">
+              <svg class="w-6 h-6 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-amber-300">Fine Sweets</h3>
+            <p class="text-stone-300 mt-2">Authentic Pakistani &amp; Mughlai Restaurant, Kingdom of Saudi Arabia (KSA).</p>
+
+            <div class="mt-8 space-y-5 text-sm">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                  <p class="font-bold text-white">Opening Hours</p>
+                  <p class="text-stone-300">Saturday – Thursday: 12:30 PM – 12:30 AM</p>
+                  <p class="text-stone-300">Friday: 1:00 PM – 1:00 AM</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                <div>
+                  <p class="font-bold text-white">Dining Options</p>
+                  <p class="text-stone-300">Dine-in • Family Section • Takeaway</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="mt-10 inline-flex items-center justify-center gap-2 w-full py-4 rounded-2xl font-bold text-stone-950 bg-gradient-to-r from-amber-300 to-orange-400 hover:brightness-110 shadow-lg transition">
+            Open in Google Maps
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Visual Map Card -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-xl border border-amber-100 relative min-h-[340px] bg-stone-100">
+          <img
+            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80"
+            alt="Fine Sweets warm restaurant interior"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/900x500/1e2d47/ffffff?text=Fine+Sweets+Location'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1e2d47]/90 via-[#1e2d47]/20 to-transparent flex items-end p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-xs font-bold mb-2">Google Maps Pin</span>
+                <p class="text-white font-serif text-xl sm:text-2xl font-bold">Ready to visit us?</p>
+                <p class="text-stone-200 text-sm">Tap below for turn-by-turn navigation straight to our doorstep.</p>
+              </div>
+              <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+                 class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1e2d47] font-bold text-sm hover:bg-amber-300 transition shadow-lg">
+                Navigate Now
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-20 lg:py-24 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">Get In Touch</span>
+        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-stone-900">Contact Us</h2>
+        <p class="mt-3 text-stone-600">Have a question, table reservation request, or catering inquiry? Send us a message!</p>
+      </div>
+
+      <form id="contactForm" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-amber-100 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-stone-700 mb-2">Full Name</label>
+            <input type="text" id="name" required placeholder="e.g. Ahmed Khan"
+                   class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-stone-700 mb-2">Email Address</label>
+            <input type="email" id="email" required placeholder="you@example.com"
+                   class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm font-semibold text-stone-700 mb-2">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+966 5X XXX XXXX"
+                 class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-semibold text-stone-700 mb-2">Message</label>
+          <textarea id="message" rows="4" required placeholder="Tell us how we can help you..."
+                    class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition resize-none"></textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 rounded-full font-bold text-white bg-gradient-to-r from-[#1e2d47] via-[#312548] to-[#5a294d] hover:brightness-110 shadow-lg transition cursor-pointer">
+          Send Message
+          <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <!-- Rich midnight slate-blue to deep dusty plum shade (NOT total black or plain grey) -->
+  <footer class="text-stone-200" style="background: linear-gradient(135deg, #1d2d4a 0%, #2c213d 55%, #3d213a 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+        <!-- Brand Column -->
+        <div>
+          <span class="font-display text-2xl font-extrabold bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">
+            Fine Sweets
+          </span>
+          <p class="mt-3 text-sm text-stone-300 leading-relaxed max-w-xs">
+            Authentic Pakistani, Mughlai, Chinese, Continental &amp; Traditional Sweets in the Kingdom of Saudi Arabia.
+          </p>
+          <!-- Social Media Icons: Facebook, Twitter (X), TikTok, Instagram -->
+          <div class="mt-6 flex items-center gap-3">
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook"
+               class="w-10 h-10 rounded-full bg-white/10 hover:bg-blue-600 flex items-center justify-center text-white transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+              </svg>
+            </a>
+            <!-- Twitter (X) -->
+            <a href="#" aria-label="Twitter"
+               class="w-10 h-10 rounded-full bg-white/10 hover:bg-sky-500 flex items-center justify-center text-white transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" aria-label="TikTok"
+               class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose-500 flex items-center justify-center text-white transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.27 6.27 0 001.86-4.49V8.76a8.18 8.18 0 004.77 1.52V6.84a4.85 4.85 0 01-.86-.15z"/>
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" aria-label="Instagram"
+               class="w-10 h-10 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 flex items-center justify-center text-white transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display text-sm font-bold tracking-widest uppercase text-amber-300 mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-amber-300 transition">Home</a></li>
+            <li><a href="#about" class="hover:text-amber-300 transition">About Us</a></li>
+            <li><a href="#menu" class="hover:text-amber-300 transition">Our Menu</a></li>
+            <li><a href="#location" class="hover:text-amber-300 transition">Location</a></li>
+            <li><a href="#contact" class="hover:text-amber-300 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Location Link -->
+        <div>
+          <h4 class="font-display text-sm font-bold tracking-widest uppercase text-amber-300 mb-4">Find Us</h4>
+          <p class="text-sm text-stone-300 mb-4">Kingdom of Saudi Arabia (KSA)</p>
+          <a href="https://maps.app.goo.gl/3M4PwkdDRBRLVgBz5?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30 hover:bg-amber-400 hover:text-stone-950 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            View on Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-300">
+        <p>&copy; <span id="year"></span> Fine Sweets Restaurant. All rights reserved.</p>
+        <p>Crafted with passion for authentic Pakistani cuisine in KSA.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-[#1e2d47] text-white px-6 py-4 rounded-2xl shadow-2xl border border-amber-400/40 flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-amber-400 text-stone-950 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-bold text-sm">Message Sent!</p>
+        <p class="text-xs text-stone-300">Thank you for contacting Fine Sweets. We'll respond soon.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Curated high-resolution appetizing food images by category
+    const categoryImages = {
+      'Starter': [
+        'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1559742811-822873691df8?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Soup': [
+        'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1588566565463-180a5b2090d2?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Mughlai Dishes': [
+        'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Sea Food': [
+        'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Pastas': [
+        'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Fresh From The Farm': [
+        'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1613292443284-8d10ef9383fe?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Rice': [
+        'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Variety Of Naan': [
+        'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Continental': [
+        'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Chinese': [
+        'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Hot Drinks': [
+        'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+      ],
+      'Desserts': [
+        'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=700&q=80'
+      ]
+    };
+
+    // Complete Fine Sweets Menu Data (All dishes preserved)
+    const rawMenu = [
+      // Featured 8 dishes first (shown initially in 2 columns)
+      { name: 'Chicken Karahi', ar: 'دجاج كراهي', category: 'Mughlai Dishes', img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Chicken Biryani', ar: 'دجاج برياني', category: 'Rice', img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Butter Chicken', ar: 'دجاج بالزبدة', category: 'Mughlai Dishes', img: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Mutton Karahi', ar: 'لحم كراهي', category: 'Mughlai Dishes', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Lahori Fish', ar: 'سمك لاهور', category: 'Sea Food', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Garlic Naan', ar: 'خبز بالثوم', category: 'Variety Of Naan', img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Chicken Manchurian', ar: 'دجاج مانشورين', category: 'Chinese', img: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=700&q=80' },
+      { name: 'Gulab Jaman', ar: 'جولاب جامون', category: 'Desserts', img: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=700&q=80' },
+
+      // Starter
+      { name: 'Chicken Strips', ar: 'دجاج محمر', category: 'Starter' },
+      { name: 'Fried Chicken Wings', ar: 'أجنحة دجاج مقلي', category: 'Starter' },
+      { name: 'Chicken Tempura', ar: 'دجاج تيمبيورا', category: 'Starter' },
+      { name: 'Prawn Tempura', ar: 'جمبري تيمبيورا', category: 'Starter' },
+      { name: 'French Fries', ar: 'بطاطس مقلي', category: 'Starter' },
+
+      // Soup
+      { name: 'Fine Special', ar: 'شوربة مخصوص ممتاز', category: 'Soup' },
+      { name: 'Chicken Corn Soup', ar: 'شوربة الدجاج بالذرة', category: 'Soup' },
+      { name: 'Hot N Sour', ar: 'شوربة حامضة حارة', category: 'Soup' },
+      { name: 'Cream Of Mushroom', ar: 'شوربة الفطر', category: 'Soup' },
+      { name: 'Cream Chicken', ar: 'شوربة الدجاج', category: 'Soup' },
+      { name: 'Chicken Thai Soup', ar: 'شوربة الدجاج تايلاندي', category: 'Soup' },
+      { name: 'Lentil Soup', ar: 'شوربة عدس', category: 'Soup' },
+      { name: 'Vegetable Soup', ar: 'شوربة خضار', category: 'Soup' },
+      { name: 'Seafood Chottred', ar: 'شوربة المأكولات البحرية', category: 'Soup' },
+
+      // Mughlai Dishes (remaining)
+      { name: 'Chicken Qorma', ar: 'دجاج كورما', category: 'Mughlai Dishes' },
+      { name: 'Chicken Achari', ar: 'دجاج أشاري مخلل', category: 'Mughlai Dishes' },
+      { name: 'Chicken Badami Qorma', ar: 'دجاج بادامي كورما', category: 'Mughlai Dishes' },
+      { name: 'Chicken Handi', ar: 'دجاج بالفخار طاجن', category: 'Mughlai Dishes' },
+      { name: 'Mutton Qorma', ar: 'لحم كورما', category: 'Mughlai Dishes' },
+      { name: 'Mutton Achari', ar: 'لحم أشاري مخلل', category: 'Mughlai Dishes' },
+      { name: 'Mutton Badami Qorma', ar: 'لحم بادامي كورما', category: 'Mughlai Dishes' },
+      { name: 'Mutton Handi', ar: 'لحم بالفخار طاجن', category: 'Mughlai Dishes' },
+      { name: 'Smoke Chicken', ar: 'دجاج مدخن', category: 'Mughlai Dishes' },
+      { name: 'Chicken Jalfrezi', ar: 'دجاج جالفريزي', category: 'Mughlai Dishes' },
+      { name: 'Chicken Ginger', ar: 'دجاج بالزنجبيل', category: 'Mughlai Dishes' },
+      { name: 'Palak Gosht', ar: 'لحم بالسبانخ', category: 'Mughlai Dishes' },
+      { name: 'Chicken Haleem', ar: 'دجاج حليم', category: 'Mughlai Dishes' },
+      { name: 'Beef Nehari', ar: 'لحم نيهاري', category: 'Mughlai Dishes' },
+      { name: 'Chicken Tikka Masalla', ar: 'دجاج تكه مصاله', category: 'Mughlai Dishes' },
+
+      // Sea Food (remaining)
+      { name: 'Asian Fried Fish', ar: 'سمك مقلي أسيوي', category: 'Sea Food' },
+      { name: 'Italian Fried Fish', ar: 'سمك مقلي إيطالي', category: 'Sea Food' },
+      { name: 'Golden Fried Prawn', ar: 'جمبري مقلي ذهبي', category: 'Sea Food' },
+      { name: 'Fish Handi', ar: 'سمك هادي بالفخار', category: 'Sea Food' },
+      { name: 'Prawn Masala', ar: 'جمبري ماسالا بالبهارات', category: 'Sea Food' },
+      { name: 'Grill Fish With Rice', ar: 'سمك المشاوي مع رز برياني', category: 'Sea Food' },
+
+      // Pastas
+      { name: 'Al Fredo Pasta', ar: 'مكرونة الفريدو', category: 'Pastas' },
+      { name: 'Mexican Pasta', ar: 'مكرونة مكسيكية', category: 'Pastas' },
+      { name: 'Spaghetty Bolganise', ar: 'مكرونة سباجتي بولجانيز', category: 'Pastas' },
+
+      // Fresh From The Farm
+      { name: 'Dal Chana', ar: 'دال شانا', category: 'Fresh From The Farm' },
+      { name: 'Dal Mash', ar: 'بسة دال', category: 'Fresh From The Farm' },
+      { name: 'Dal Kashmiri', ar: 'دال كشميري', category: 'Fresh From The Farm' },
+      { name: 'Palak Paneer', ar: 'بالاك بانير', category: 'Fresh From The Farm' },
+      { name: 'Mix Vegetable', ar: 'خضروات مشكلة', category: 'Fresh From The Farm' },
+      { name: 'Vegetable Of Day', ar: 'خضار اليوم', category: 'Fresh From The Farm' },
+
+      // Rice (remaining)
+      { name: 'Mutton Biryani', ar: 'لحم برياني', category: 'Rice' },
+      { name: 'Kabab Biryani', ar: 'كباب برياني', category: 'Rice' },
+      { name: 'Biryani Rice', ar: 'رز برياني', category: 'Rice' },
+      { name: 'Prawn Biryani', ar: 'جمبري برياني', category: 'Rice' },
+      { name: 'Steamed Rice', ar: 'رز أبيض سادة', category: 'Rice' },
+
+      // Variety Of Naan (remaining)
+      { name: 'Butter Naan', ar: 'خبز بالزبدة', category: 'Variety Of Naan' },
+      { name: 'Kalwanji Naan', ar: 'خبز مع كالوانجي', category: 'Variety Of Naan' },
+      { name: 'Qeema Naan', ar: 'خبز مع اللحم المفروم', category: 'Variety Of Naan' },
+      { name: 'Aloo Naan', ar: 'خبز مع البطاطس', category: 'Variety Of Naan' },
+      { name: 'Plain Naan', ar: 'خبز سادة', category: 'Variety Of Naan' },
+
+      // Continental
+      { name: 'Mexican Chicken', ar: 'دجاج مكسيكي', category: 'Continental' },
+      { name: 'Shrimp Shashlik', ar: 'جمبري شاشلك', category: 'Continental' },
+
+      // Chinese (remaining)
+      { name: 'Dry Chili Chicken', ar: 'دجاج بالفلفل الجاف', category: 'Chinese' },
+      { name: 'Chicken And Apple', ar: 'دجاج بالتفاح والصنوب', category: 'Chinese' },
+      { name: 'Chicken Chilli Sauce', ar: 'دجاج بصلصة الفلفل', category: 'Chinese' },
+      { name: 'Chicken Garlic Sauce', ar: 'دجاج بصلصة الثوم', category: 'Chinese' },
+      { name: 'Chicken Vegetable Sauce', ar: 'دجاج بصلصة الخضروات', category: 'Chinese' },
+      { name: 'Vegetable Chowmein', ar: 'خضروات شومين', category: 'Chinese' },
+      { name: 'Chicken Chowmein', ar: 'دجاج شومين', category: 'Chinese' },
+      { name: 'Prawn Chowmein', ar: 'جمبرى شومين', category: 'Chinese' },
+      { name: 'Chicken Shashlik', ar: 'دجاج شاشليك', category: 'Chinese' },
+      { name: 'Chicken Fried Rice', ar: 'دجاج محمر مع الأرز', category: 'Chinese' },
+      { name: 'Egg Fried Rice', ar: 'بيض مقلي مع الأرز', category: 'Chinese' },
+      { name: 'Vegetable Fried Rice', ar: 'خضروات مقلية مع الأرز', category: 'Chinese' },
+      { name: 'Prawn Fried Rice', ar: 'جمبري محمر مع الأرز', category: 'Chinese' },
+      { name: 'Fine Special Fried Rice', ar: 'مخصوص ممتاز مع الأرز مقلي', category: 'Chinese' },
+      { name: 'Sweet & Sour Fish', ar: 'سمك حمض حلو', category: 'Chinese' },
+      { name: 'Chicken 65', ar: 'دجاج 65', category: 'Chinese' },
+      { name: 'Chicken Cashewnut', ar: 'دجاج كاشونوت', category: 'Chinese' },
+
+      // Hot Drinks
+      { name: 'Espresso', ar: 'إسبرسو', category: 'Hot Drinks' },
+      { name: 'Cappuccino', ar: 'كابتشينو', category: 'Hot Drinks' },
+      { name: 'Cafe Late', ar: 'كافيه لاتيه', category: 'Hot Drinks' },
+      { name: 'Mecato', ar: 'ميكاتو', category: 'Hot Drinks' },
+      { name: 'Nescafe', ar: 'نسكافيه', category: 'Hot Drinks' },
+      { name: 'Tea', ar: 'شاي', category: 'Hot Drinks' },
+      { name: 'Hot Or Cold Chocolate', ar: 'شوكلاته ساخنة أو باردة', category: 'Hot Drinks' },
+
+      // Desserts (remaining)
+      { name: 'Ras Malai', ar: 'راس ملاي', category: 'Desserts' },
+      { name: 'Gajar Halwa', ar: 'حلوة جزر', category: 'Desserts' },
+      { name: 'Loki Halwa', ar: 'حلوة لوكي', category: 'Desserts' },
+      { name: 'Shahi Kheer', ar: 'رز بالحليب الفاخر', category: 'Desserts' },
+      { name: 'Variety Of Ice Cream', ar: 'آيس كريم جميع النكهات', category: 'Desserts' },
+      { name: 'Tutti Fruti', ar: 'توتي فروتي', category: 'Desserts' },
+      { name: 'Fine Faludah', ar: 'فالودة مخصوص بالحليب', category: 'Desserts' }
+    ];
+
+    // Assign curated image to each dish if not explicitly set
+    const menuItems = rawMenu.map((item, idx) => {
+      const pool = categoryImages[item.category] || categoryImages['Mughlai Dishes'];
+      return {
+        ...item,
+        img: item.img || pool[idx % pool.length]
+      };
+    });
+
+    const categories = [
+      'All', 'Starter', 'Soup', 'Mughlai Dishes', 'Sea Food', 'Pastas',
+      'Fresh From The Farm', 'Rice', 'Variety Of Naan', 'Continental',
+      'Chinese', 'Hot Drinks', 'Desserts'
+    ];
+
+    let isExpanded = false;
+    let activeCategory = 'All';
+
+    const menuGrid = document.getElementById('menuGrid');
+    const categoryTabsWrapper = document.getElementById('categoryTabsWrapper');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const exploreMoreContainer = document.getElementById('exploreMoreContainer');
+    const exploreMoreBtn = document.getElementById('exploreMoreBtn');
+    const showLessContainer = document.getElementById('showLessContainer');
+    const showLessBtn = document.getElementById('showLessBtn');
+    const remainingCount = document.getElementById('remainingCount');
+
+    // Update remaining count label
+    remainingCount.textContent = menuItems.length - 8;
+
+    function createDishCard(item) {
+      const encodedName = encodeURIComponent(item.name);
+      return `
+        <article class="dish-card animate-fade-up group bg-white rounded-3xl overflow-hidden border border-amber-100/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-row items-stretch">
+          <div class="w-32 sm:w-44 shrink-0 overflow-hidden bg-stone-100 relative">
+            <img
+              src="${item.img}"
+              alt="${item.name}"
+              loading="lazy"
+              class="w-full h-full object-cover aspect-square sm:aspect-auto"
+              onerror="this.src='https://placehold.co/400x400/1e2d47/fbbf24?text=${encodedName}'"
+            />
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col justify-center flex-1 min-w-0">
+            <span class="inline-block self-start px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/60 mb-2">
+              ${item.category}
+            </span>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-amber-700 transition-colors leading-snug">
+              ${item.name}
+            </h3>
+            <p class="font-arabic text-base sm:text-lg text-stone-600 mt-1" dir="rtl">
+              ${item.ar}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            data-cat="${cat}"
+            class="cat-tab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? 'bg-gradient-to-r from-[#1e2d47] to-[#3b2a52] text-amber-300 shadow-md'
+                : 'bg-white text-stone-700 border border-stone-200 hover:border-amber-400 hover:text-amber-700'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      let itemsToShow;
+      if (!isExpanded) {
+        itemsToShow = menuItems.slice(0, 8);
+      } else {
+        itemsToShow = activeCategory === 'All'
+          ? menuItems
+          : menuItems.filter(item => item.category === activeCategory);
+      }
+      menuGrid.innerHTML = itemsToShow.map(createDishCard).join('');
+    }
+
+    // Explore More button click
+    exploreMoreBtn.addEventListener('click', () => {
+      isExpanded = true;
+      categoryTabsWrapper.classList.remove('hidden');
+      exploreMoreContainer.classList.add('hidden');
+      showLessContainer.classList.remove('hidden');
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Show Less button click
+    showLessBtn.addEventListener('click', () => {
+      isExpanded = false;
+      activeCategory = 'All';
+      categoryTabsWrapper.classList.add('hidden');
+      showLessContainer.classList.add('hidden');
+      exploreMoreContainer.classList.remove('hidden');
+      renderMenu();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Contact form toast feedback
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactForm.reset();
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 4000);
+    });
+
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Initial render (8 featured dishes in 2 columns)
+    renderMenu();
+  </script>
+</body>
+</html>
+```
